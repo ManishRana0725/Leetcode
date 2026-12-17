@@ -17,7 +17,7 @@ public:
 
         int ans = 2;
 
-        for(auto it : mpp){ // check for i+2 
+        for(auto it : mpp){ // check for len+2 , len+1 
             int diff = it.first;
 
             vector<pair<int ,int>> v = it.second;
@@ -26,11 +26,10 @@ public:
                 int l = v[i].first;
                 int r = v[i].second;
                 int len = r - l +1;
-                ans = max(ans , len);// normal len
+                ans = max(ans , len);
 
-                if(l != 0 || r != n-1)ans = max(ans , len+1); //  len when 1 more is changed
+                if(l != 0 || r != n-1)ans = max(ans , len+1); 
 
-                // when a , b , c , d , e so a , b ,c  form a subarray and by changing d -> a, b , c ,d ,e form subarray   for both direction 
                 if(l > 1 ){
                     if((nums[l] - nums[l-2])%2 == 0 && (nums[l] - nums[l-2])/2 == diff){
                         ans = max(ans , len+2);
